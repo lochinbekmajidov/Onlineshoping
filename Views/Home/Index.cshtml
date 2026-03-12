@@ -1,0 +1,27 @@
+﻿@model List<Onlineshoping.Models.Product>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Mahsulotlar ro‘yxati</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text">@product.Description</p>
+                            <p class="fw-bold">Narxi: @product.Price so'm</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p class="text-warning">Hozircha mahsulotlar mavjud emas.</p>
+    }
+</div>

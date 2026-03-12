@@ -1,0 +1,24 @@
+﻿@model List<Onlineshoping.Models.Order>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Orders</h2>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Total Amount</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach(var o in Model)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.Customer?.Name</td>
+                <td>@o.TotalAmount so'm</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

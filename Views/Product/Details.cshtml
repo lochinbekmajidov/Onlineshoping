@@ -1,0 +1,27 @@
+﻿@model Product
+
+<div class="row">
+    <div class="col-md-6">
+        <img src="~/images/default-product.png" class="img-fluid rounded" alt="@Model.Name" />
+    </div>
+    <div class="col-md-6">
+        <h2>@Model.Name</h2>
+        <p>@Model.Description</p>
+        <h4 class="text-success">Narxi: @Model.Price somon</h4>
+
+        <form method="post" action="/Order/AddToCart/@Model.Id">
+            <div class="mb-3">
+                <label for="customerId">Mijoz ID</label>
+                <input type="number" class="form-control" name="customerId" id="customerId" required>
+            </div>
+            <button type="submit" class="btn btn-success mt-2">Savatga qo‘shish</button>
+        </form>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-info mt-3">
+                @TempData["Message"]
+            </div>
+        }
+    </div>
+</div>

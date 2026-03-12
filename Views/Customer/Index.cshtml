@@ -1,0 +1,26 @@
+﻿@model List<Onlineshoping.Models.Customer>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Customers</h2>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Debt</th>
+            <th>Max Debt</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach(var c in Model)
+        {
+            <tr class="@(c.Debt > c.MaxDebt ? "table-danger" : "")">
+                <td>@c.Name</td>
+                <td>@c.PhoneNumber</td>
+                <td>@c.Debt so'm</td>
+                <td>@c.MaxDebt so'm</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
